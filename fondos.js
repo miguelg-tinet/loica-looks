@@ -11,7 +11,7 @@
   3. git add, commit y push. No hay que tocar index.html.
 
   Los fondos dibujados por código (colección Lugares de Tinet y Torres en dos tintas) tienen su
-  fuente en taller/escenas/ (Cerros a mano, su original en taller/originales/). Para volver a
+  fuente en taller/escenas/ (los fondos raster con rótulo, su original en taller/originales/). Para volver a
   imprimirlos: taller/generar.sh <archivo> publicar
 
   CAMPOS
@@ -27,6 +27,7 @@
     firma         opcional: reemplaza la marca en la etiqueta de la tarjeta
     videollamada  opcional: reemplaza el rótulo "Videollamada con logo"
     ubicacion     opcional, para fondos que muestran un lugar de Chile: { lugar, coordenadas }.
+                  coordenadas es opcional: sin ellas el rótulo dice solo "Chile".
                   taller/generar.sh lo imprime en un rótulo abajo a la izquierda de la imagen.
 
   Los filtros salen solos de marca, coleccion, tecnica, temas y tono: una etiqueta nueva
@@ -105,6 +106,7 @@ window.FONDOS = [
     tecnica: "Trazo ingenuo",
     temas: ["Tecnología", "Paisaje"],
     tono: "Oscuro",
+    ubicacion: { lugar: "Desierto de Atacama, Antofagasta" },
     texto: "Un observatorio de Atacama y su antena dibujados al pastel sobre cielo petróleo, enviando ondas magenta hacia las constelaciones.",
     alt: "Observatorio astronómico y antena en cerros nocturnos dibujados al pastel, con ondas magenta, constelaciones y luna creciente."
   },
@@ -366,6 +368,7 @@ window.FONDOS = [
     tecnica: "Tinta plana",
     temas: ["Paisaje"],
     tono: "Oscuro",
+    ubicacion: { lugar: "Cordillera de los Andes" },
     texto: "La última luz de la tarde alcanza una arista de los Andes. Ese filo recoge el magenta de Tinet mientras las laderas se apagan en capas de azul petróleo.",
     alt: "Ladera andina azul con una arista iluminada en magenta."
   },

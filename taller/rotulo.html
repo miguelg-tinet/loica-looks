@@ -15,7 +15,7 @@ const PAPEL = [238, 233, 219], AZUL = 'rgb(43,112,181)', MAGENTA = 'rgb(245,64,1
   if (u) {
     await Promise.all(['700 10px Futura', '500 10px Futura'].map(x => document.fonts.load(x)));
     const s = c.width / 3840, F1 = `700 ${58 * s}px Futura`, F2 = `500 ${40 * s}px Futura`;
-    const l1 = u.lugar.toUpperCase(), l2 = 'Chile · ' + u.coordenadas;
+    const l1 = u.lugar.toUpperCase(), l2 = u.coordenadas ? 'Chile · ' + u.coordenadas : 'Chile';
     g.font = F1; g.letterSpacing = `${7 * s}px`; const w1 = g.measureText(l1).width;
     g.font = F2; g.letterSpacing = `${3 * s}px`; const w2 = g.measureText(l2).width;
     const PX = 48 * s, PIN = 62 * s, w = Math.round(PX + PIN + Math.max(w1, w2) + PX), h = Math.round(178 * s);
