@@ -4,7 +4,7 @@
 #   taller/generar.sh Chile-Chico publicar   → además escribe Vistas/, Videollamadas/ y Escritorio/
 # La imagen base sale de escenas/<archivo>.js, de escenas/<archivo>.html o, para fondos que no se
 # dibujan por código, de originales/<archivo>.jpg (4K sin rótulo) y originales/<archivo>-video.jpg.
-# Si el fondo tiene `ubicacion` en fondos.js, rotulo.html le imprime el lugar abajo a la izquierda.
+# Si el fondo tiene `ubicacion` en fondos.js, rotulo.html le imprime el lugar bajo el logo.
 # Requiere Google Chrome, sips (macOS) y cwebp.
 set -e
 N="$1"; T="${0:A:h}"; R="${T:h}"; O="$T/.salida"; mkdir -p "$O"

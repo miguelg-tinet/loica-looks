@@ -28,7 +28,7 @@
     videollamada  opcional: reemplaza el rótulo "Videollamada con logo"
     ubicacion     opcional, para fondos que muestran un lugar de Chile: { lugar, coordenadas }.
                   coordenadas es opcional: sin ellas el rótulo dice solo "Chile".
-                  taller/generar.sh lo imprime en un rótulo abajo a la izquierda de la imagen.
+                  taller/generar.sh lo imprime arriba a la izquierda, bajo el logo.
 
   Los filtros salen solos de marca, coleccion, tecnica, temas y tono: una etiqueta nueva
   aparece como filtro apenas un fondo la usa. Conviene reutilizar las que ya existen,

@@ -3,7 +3,7 @@
 <script src="../fondos.js"></script>
 <script>
 // Uso: rotulo.html?img=ruta.png&n=Archivo  →  copia la imagen y, si el fondo tiene `ubicacion` en
-// fondos.js, le pone abajo a la izquierda un rótulo de papel con el lugar y sus coordenadas.
+// fondos.js, le imprime el lugar y sus coordenadas arriba a la izquierda, bajo el logo.
 // Mide todo en unidades de 3840 px de ancho, así sirve igual para 4K y para la videollamada.
 const q = new URLSearchParams(location.search), c = document.getElementById('c'), g = c.getContext('2d');
 const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s });
@@ -14,28 +14,25 @@ const PAPEL = [238, 233, 219], AZUL = 'rgb(43,112,181)', MAGENTA = 'rgb(245,64,1
   const f = (window.FONDOS || []).find(x => x.archivo === q.get('n')), u = f && f.ubicacion;
   if (u) {
     await Promise.all(['700 10px Futura', '500 10px Futura'].map(x => document.fonts.load(x)));
-    const s = c.width / 3840, F1 = `700 ${58 * s}px Futura`, F2 = `500 ${40 * s}px Futura`;
+    const s = c.width / 3840, F1 = `600 ${36 * s}px Futura`, F2 = `500 ${27 * s}px Futura`;
     const l1 = u.lugar.toUpperCase(), l2 = u.coordenadas ? 'Chile · ' + u.coordenadas : 'Chile';
-    g.font = F1; g.letterSpacing = `${7 * s}px`; const w1 = g.measureText(l1).width;
-    g.font = F2; g.letterSpacing = `${3 * s}px`; const w2 = g.measureText(l2).width;
-    const PX = 48 * s, PIN = 62 * s, w = Math.round(PX + PIN + Math.max(w1, w2) + PX), h = Math.round(178 * s);
-    const x = Math.round(460 * s), y = Math.round(c.height - 230 * s - h);
-    // Papel del rótulo, con el mismo grano y moteado que las láminas.
-    const t = document.createElement('canvas'); t.width = w; t.height = h;
-    const tg = t.getContext('2d'), im = tg.createImageData(w, h);
-    for (let i = 0; i < w * h; i++) { const yy = i / w | 0, n = (Math.random() - .5) * 9 - 4 * Math.sin(i % w / w * 5 + yy / h * 3);
-      for (let k = 0; k < 3; k++) im.data[i * 4 + k] = PAPEL[k] + n; im.data[i * 4 + 3] = 255 }
-    tg.putImageData(im, 0, 0); g.drawImage(t, x, y);
-    // Tinta sobreimpresa: filete y texto en azul, alfiler en magenta con el registro corrido.
-    g.globalCompositeOperation = 'multiply';
-    g.strokeStyle = AZUL; g.lineWidth = 4 * s; g.strokeRect(x + 14 * s, y + 14 * s, w - 28 * s, h - 28 * s);
-    const cx = x + PX + 18 * s, cy = y + 74 * s;
-    g.fillStyle = MAGENTA; g.beginPath(); g.arc(cx + 5 * s, cy - 4 * s, 17 * s, Math.PI * .8, Math.PI * 2.2); g.lineTo(cx + 5 * s, cy + 30 * s); g.closePath(); g.fill();
-    g.fillStyle = AZUL; g.beginPath(); g.arc(cx, cy - 8 * s, 6.5 * s, 0, 7); g.fill();
+    // Justo bajo el logo de la videollamada (logo.html), alineado con el borde izquierdo de la palabra.
+    const x = Math.round(520 * s), y1 = Math.round(428 * s), y2 = Math.round(476 * s);
+    g.font = F1; g.letterSpacing = `${5 * s}px`; const w = g.measureText(l1).width;
+    // Tinta según el fondo: azul sobreimpreso en papel claro, papel calado sobre fondos oscuros.
+    const d = g.getImageData(x, y1 - 40 * s, Math.max(1, w), 90 * s).data; let lum = 0;
+    for (let i = 0; i < d.length; i += 4) lum += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2];
+    const claro = lum / (d.length / 4) > 128;
+    g.globalCompositeOperation = claro ? 'multiply' : 'source-over';
+    g.globalAlpha = claro ? .85 : .8;
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-    g.font = F1; g.letterSpacing = `${7 * s}px`; g.fillText(l1, x + PX + PIN, y + 94 * s);
-    g.font = F2; g.letterSpacing = `${3 * s}px`; g.fillText(l2, x + PX + PIN, y + 146 * s);
-    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = claro ? AZUL : `rgb(${PAPEL})`;
+    g.fillText(l1, x, y1);
+    g.font = F2; g.letterSpacing = `${2 * s}px`; g.fillText(l2, x, y2);
+    // Alfiler magenta pequeño, colgando a la izquierda del texto.
+    const cx = x - 30 * s, cy = y1 - 18 * s;
+    g.fillStyle = MAGENTA; g.beginPath(); g.arc(cx, cy, 10 * s, Math.PI * .8, Math.PI * 2.2); g.lineTo(cx, cy + 20 * s); g.closePath(); g.fill();
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
   document.title = 'listo';
 })();
