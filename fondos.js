@@ -11,7 +11,8 @@
   3. git add, commit y push. No hay que tocar index.html.
 
   Los fondos dibujados por código (colección Lugares de Tinet y Torres en dos tintas) tienen su
-  fuente en taller/escenas/. Para volver a imprimirlos: taller/generar.sh <archivo> publicar
+  fuente en taller/escenas/ (Cerros a mano, su original en taller/originales/). Para volver a
+  imprimirlos: taller/generar.sh <archivo> publicar
 
   CAMPOS
     archivo       nombre de archivo, sin extensión
@@ -25,6 +26,8 @@
     alt           descripción de la imagen para lectores de pantalla
     firma         opcional: reemplaza la marca en la etiqueta de la tarjeta
     videollamada  opcional: reemplaza el rótulo "Videollamada con logo"
+    ubicacion     opcional, para fondos que muestran un lugar de Chile: { lugar, coordenadas }.
+                  taller/generar.sh lo imprime en un rótulo abajo a la izquierda de la imagen.
 
   Los filtros salen solos de marca, coleccion, tecnica, temas y tono: una etiqueta nueva
   aparece como filtro apenas un fondo la usa. Conviene reutilizar las que ya existen,
@@ -41,6 +44,7 @@ window.FONDOS = [
     tecnica: "Risografía",
     temas: ["Ciudad"],
     tono: "Claro",
+    ubicacion: { lugar: "Providencia, Santiago", coordenadas: "33°26′ S  70°37′ O" },
     texto: "La casona blanca de la esquina de Bernarda Morín, en Providencia, que fue oficina emblemática de Tinet. Con su palmera, la terraza techada, la reja de pilares y la solera amarilla.",
     alt: "Impresión risográfica de una casona blanca de dos pisos en una esquina, con una palmera, terraza techada, reja de pilares blancos y un sol amarillo."
   },
@@ -52,6 +56,7 @@ window.FONDOS = [
     tecnica: "Risografía",
     temas: ["Mar y costa", "Ciudad"],
     tono: "Claro",
+    ubicacion: { lugar: "Castillo Wulff, Viña del Mar", coordenadas: "33°01′ S  71°33′ O" },
     texto: "El castillo Wulff sobre las rocas mientras el sol cae al Pacífico. El reflejo baja por el mar en trazos rojos y al fondo se encienden los cerros de Valparaíso.",
     alt: "Impresión risográfica de un castillo de piedra con techos rojos sobre rocas oscuras, palmeras, y un sol rojo poniéndose en el mar."
   },
@@ -63,6 +68,7 @@ window.FONDOS = [
     tecnica: "Risografía",
     temas: ["Paisaje"],
     tono: "Claro",
+    ubicacion: { lugar: "Chile Chico, Aysén", coordenadas: "46°32′ S  71°43′ O" },
     texto: "La ciudad del sol a orillas del lago General Carrera: casas de techos de colores, hileras de álamos, la estepa con coirones y la cordillera nevada al fondo. En primer plano, una rama de cerezo.",
     alt: "Impresión risográfica de un pueblo con álamos junto a un lago, cordillera nevada, un sol amarillo y una rama con cerezas en primer plano."
   },
@@ -74,6 +80,7 @@ window.FONDOS = [
     tecnica: "Risografía",
     temas: ["Mar y costa", "Paisaje"],
     tono: "Claro",
+    ubicacion: { lugar: "Bahía Inglesa, Atacama", coordenadas: "27°06′ S  70°51′ O" },
     texto: "Arena blanca, roca volcánica y botes anclados en la bahía, con los cerros del desierto de Atacama al fondo y quitasoles en la playa.",
     alt: "Impresión risográfica de una playa de arena clara con quitasoles, rocas oscuras y botes en una bahía, cerros anaranjados y un sol grande."
   },
@@ -201,6 +208,7 @@ window.FONDOS = [
     tecnica: "Trazo ingenuo",
     temas: ["Ciudad", "Mar y costa"],
     tono: "Oscuro",
+    ubicacion: { lugar: "Valparaíso", coordenadas: "33°02′ S  71°37′ O" },
     texto: "Valparaíso de noche, dibujado con pasteles sobre papel azul. Casas de colores con ventanas encendidas, un ascensor magenta, banderines y un bote en la bahía.",
     alt: "Cerros nocturnos con casas de colores, un ascensor magenta y una luna creciente."
   },
@@ -245,6 +253,7 @@ window.FONDOS = [
     tecnica: "Risografía",
     temas: ["Paisaje"],
     tono: "Claro",
+    ubicacion: { lugar: "Torres del Paine, Magallanes", coordenadas: "50°57′ S  72°58′ O" },
     texto: "Las Torres del Paine impresas con dos tintas, azul y rosa fluorescente. Donde se cruzan aparece el violeta. El lago devuelve el reflejo en franjas.",
     alt: "Torres del Paine impresas en azul y rosa fluorescente, con un sol rosa y reflejos en el lago."
   },

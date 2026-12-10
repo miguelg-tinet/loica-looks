@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="../fondos.js"></script>
+<script>
+// Uso: rotulo.html?img=ruta.png&n=Archivo  →  copia la imagen y, si el fondo tiene `ubicacion` en
+// fondos.js, le pone abajo a la izquierda un rótulo de papel con el lugar y sus coordenadas.
+// Mide todo en unidades de 3840 px de ancho, así sirve igual para 4K y para la videollamada.
+const q = new URLSearchParams(location.search), c = document.getElementById('c'), g = c.getContext('2d');
+const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s });
+const PAPEL = [238, 233, 219], AZUL = 'rgb(43,112,181)', MAGENTA = 'rgb(245,64,158)';
+(async () => {
+  const img = await ld(q.get('img'));
+  c.width = img.width; c.height = img.height; g.drawImage(img, 0, 0);
+  const f = (window.FONDOS || []).find(x => x.archivo === q.get('n')), u = f && f.ubicacion;
+  if (u) {
+    await Promise.all(['700 10px Futura', '500 10px Futura'].map(x => document.fonts.load(x)));
+    const s = c.width / 3840, F1 = `700 ${58 * s}px Futura`, F2 = `500 ${40 * s}px Futura`;
+    const l1 = u.lugar.toUpperCase(), l2 = 'Chile · ' + u.coordenadas;
+    g.font = F1; g.letterSpacing = `${7 * s}px`; const w1 = g.measureText(l1).width;
+    g.font = F2; g.letterSpacing = `${3 * s}px`; const w2 = g.measureText(l2).width;
+    const PX = 48 * s, PIN = 62 * s, w = Math.round(PX + PIN + Math.max(w1, w2) + PX), h = Math.round(178 * s);
+    const x = Math.round(460 * s), y = Math.round(c.height - 230 * s - h);
+    // Papel del rótulo, con el mismo grano y moteado que las láminas.
+    const t = document.createElement('canvas'); t.width = w; t.height = h;
+    const tg = t.getContext('2d'), im = tg.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { const yy = i / w | 0, n = (Math.random() - .5) * 9 - 4 * Math.sin(i % w / w * 5 + yy / h * 3);
+      for (let k = 0; k < 3; k++) im.data[i * 4 + k] = PAPEL[k] + n; im.data[i * 4 + 3] = 255 }
+    tg.putImageData(im, 0, 0); g.drawImage(t, x, y);
+    // Tinta sobreimpresa: filete y texto en azul, alfiler en magenta con el registro corrido.
+    g.globalCompositeOperation = 'multiply';
+    g.strokeStyle = AZUL; g.lineWidth = 4 * s; g.strokeRect(x + 14 * s, y + 14 * s, w - 28 * s, h - 28 * s);
+    const cx = x + PX + 18 * s, cy = y + 74 * s;
+    g.fillStyle = MAGENTA; g.beginPath(); g.arc(cx + 5 * s, cy - 4 * s, 17 * s, Math.PI * .8, Math.PI * 2.2); g.lineTo(cx + 5 * s, cy + 30 * s); g.closePath(); g.fill();
+    g.fillStyle = AZUL; g.beginPath(); g.arc(cx, cy - 8 * s, 6.5 * s, 0, 7); g.fill();
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    g.font = F1; g.letterSpacing = `${7 * s}px`; g.fillText(l1, x + PX + PIN, y + 94 * s);
+    g.font = F2; g.letterSpacing = `${3 * s}px`; g.fillText(l2, x + PX + PIN, y + 146 * s);
+    g.globalCompositeOperation = 'source-over';
+  }
+  document.title = 'listo';
+})();
+</script>
