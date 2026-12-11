@@ -10,7 +10,7 @@
   2. Agregar una entrada al comienzo de FONDOS (los primeros se muestran primero).
   3. git add, commit y push. No hay que tocar index.html.
 
-  Los fondos dibujados por código (colección Lugares de Tinet y Torres en dos tintas) tienen su
+  Los fondos dibujados por código (colecciones Grafito suave y Lugares de Tinet, y Torres en dos tintas) tienen su
   fuente en taller/escenas/ (los fondos raster con rótulo, su original en taller/originales/). Para volver a
   imprimirlos: taller/generar.sh <archivo> publicar
 
@@ -36,6 +36,96 @@
 */
 
 window.FONDOS = [
+  // ── Grafito suave ───────────────────────────────────────────────────────────
+  {
+    archivo: "Canto",
+    titulo: "Canto",
+    marca: "Loica",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Abstracto", "Suite Loica"],
+    tono: "Claro",
+    texto: "Láminas diagonales en los grises de la paleta Grafito suave, cada una con el canto desplazado de la firma Loica. Solo una lleva el canto en coral.",
+    alt: "Láminas diagonales gris claro apiladas, cada una con un borde desplazado, y una con el borde coral, sobre fondo casi blanco."
+  },
+  {
+    archivo: "Canto-noche",
+    titulo: "Canto, noche",
+    marca: "Loica",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Abstracto", "Suite Loica"],
+    tono: "Oscuro",
+    texto: "Láminas en grafito oscuro con el canto de la firma y una línea coral.",
+    alt: "Láminas diagonales gris grafito sobre fondo oscuro, con bordes desplazados y uno en coral."
+  },
+  {
+    archivo: "Punto",
+    titulo: "Punto",
+    marca: "Loica",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Aves", "Suite Loica"],
+    tono: "Claro",
+    texto: "El ave de la firma Loica en grande, tono sobre tono, y el punto en coral: el único color, como en el logo.",
+    alt: "Silueta grande del ave Loica en gris muy claro, con relieve suave y un punto coral."
+  },
+  {
+    archivo: "Punto-noche",
+    titulo: "Punto, noche",
+    marca: "Loica",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Aves", "Suite Loica"],
+    tono: "Oscuro",
+    texto: "El ave de la firma en grafito sobre grafito, con el punto coral encendido.",
+    alt: "Silueta grande del ave Loica en gris oscuro sobre fondo grafito, con un punto coral."
+  },
+  {
+    archivo: "Senal",
+    titulo: "Señal",
+    marca: "Tinet",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Abstracto"],
+    tono: "Claro",
+    texto: "La marca de Tinet en magenta, extruida en profundidad como un canto que se estira y se apaga hacia el fondo.",
+    alt: "Símbolo magenta de Tinet con una extrusión en degradé hacia abajo a la derecha, sobre fondo casi blanco."
+  },
+  {
+    archivo: "Senal-noche",
+    titulo: "Señal, noche",
+    marca: "Tinet",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Abstracto"],
+    tono: "Oscuro",
+    texto: "La marca de Tinet en magenta sobre grafito, con la extrusión hundiéndose en la sombra.",
+    alt: "Símbolo magenta de Tinet con una extrusión que se oscurece, sobre fondo grafito."
+  },
+  {
+    archivo: "Amanecer-tramado",
+    titulo: "Amanecer tramado",
+    marca: "Tinet",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Paisaje"],
+    tono: "Claro",
+    texto: "Un sol de coral a magenta asoma tras la cordillera, dibujado en trama de puntos ordenados. Las capas de cerros van en los grises de Grafito suave.",
+    alt: "Sol coral y magenta en trama de píxeles detrás de capas de cerros grises, sobre fondo claro."
+  },
+  {
+    archivo: "Amanecer-tramado-noche",
+    titulo: "Amanecer tramado, noche",
+    marca: "Tinet",
+    coleccion: "Grafito suave",
+    tecnica: "Vectorial",
+    temas: ["Paisaje"],
+    tono: "Oscuro",
+    texto: "El mismo amanecer de noche: el sol tramado brilla sobre cerros en grafito.",
+    alt: "Sol coral y magenta en trama de píxeles detrás de cerros grafito, sobre cielo oscuro."
+  },
+
   // ── Lugares de Tinet ────────────────────────────────────────────────────────
   {
     archivo: "Bernarda-Morin-510",
@@ -398,6 +488,7 @@ window.FONDOS = [
 
 // Texto que se muestra al elegir un filtro. Opcional: una etiqueta sin texto funciona igual.
 window.ETIQUETAS = {
+  "Grafito suave": "Quinta colección. Fondos vectoriales con la identidad Loica (paleta Grafito suave, el ave, el canto de la firma) y las pautas de fondos de GNOME: pares claro y oscuro, nítidos a cualquier tamaño y sin texto.",
   "Lugares de Tinet": "Cuarta colección. Lugares de Chile con historia de Tinet, impresos en tres tintas: azul, magenta y amarillo.",
   "Oficio austral": "Tercera colección. Nuevos motivos de 2026 en trazo ingenuo, oficio táctil, risografía y lámina técnica, en clave Loica y Tinet.",
   "Taller austral": "Segunda colección. Cuatro técnicas de ilustración de 2026, cada una en clave Loica y en clave Tinet.",
@@ -408,5 +499,6 @@ window.ETIQUETAS = {
   "Diagrama": "Láminas técnicas, cotas, despieces y etiquetas diminutas. Precisión de plano con alma de cuaderno de campo.",
   "Gradientes 3D": "Gradientes 3D y vidrio esmerilado para presentar la suite Loica y sus dos plataformas.",
   "Tinta plana": "Planos de color y tinta, entre la estampa y el afiche.",
+  "Vectorial": "Formas dibujadas por código a cualquier resolución, con degradés tramados para que no hagan bandas.",
   "Suite Loica": "La suite y sus plataformas: loica DEV (GenDev), loica QA (GenQA) y la KDB."
 };

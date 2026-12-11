@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+/*
+  Fondos vectoriales de la colección Grafito suave (identidad Loica + pautas de fondos de GNOME).
+  Uso: vector.html?e=Nombre&modo=l|d[&w=3840&h=2160]  →  carga escenas/vector/Nombre.js y la dibuja.
+
+  Pautas que sigue cada escena:
+  - Par claro (l) y oscuro (d); el oscuro baja el brillo general.
+  - Se dibuja a cualquier tamaño, nítida a 1:1. La composición se ancla a la derecha y se mide
+    en unidades de alto (u = alto / 2160), así un monitor más ancho solo suma fondo tranquilo a la izquierda.
+  - Sin texto ni logos: la marca va en la forma y el color. Bajo contraste salvo el acento.
+  - Al final se agrega un ruido de ±1,5 niveles para que los degradados no hagan bandas.
+*/
+const q = new URLSearchParams(location.search), W = +q.get('w') || 3840, H = +q.get('h') || 2160;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+const g = c.getContext('2d'), u = H / 2160, X = x => W - (3840 - x) * u, Y = y => y * u;
+// Paleta «Grafito suave» (interfaz.md, 2026-12-02) y los acentos de marca.
+const PALETAS = {
+  l: { fondo: '#FCFCFD', sup: '#F4F4F6', linea: '#E9E9EE', fuerte: '#D3D3DA', sec: '#686872', texto: '#33333A', ave: '#202024' },
+  d: { fondo: '#26262B', sup: '#2F2F35', linea: '#3A3A41', fuerte: '#4B4B53', sec: '#A3A3AD', texto: '#E4E4E8', ave: '#E4E4E8' }
+};
+const MODO = q.get('modo') === 'd' ? 'd' : 'l';
+const P = Object.assign({ modo: MODO, coral: '#FF504F', magenta: '#E9368D', tinet: '#D12589' }, PALETAS[MODO]);
+const AVE = new Path2D('M44.8855 13.7006C43.9557 3.4312 38.5685 0.459949 28.4684 0.0200598C25.6391 -0.103909 10.8102 0.303988 4.85236 4.08304C-0.243558 7.31422 -0.814206 13.7526 0.805955 19.1112H12.2428C12.4663 18.2515 11.1415 5.4227 19.8648 5.13877C22.73 5.04679 29.2785 5.10278 30.3799 5.38671C21.1817 14.1205 30.0447 19.2552 30.1165 26.9093C30.1444 29.9325 29.1228 32.7278 27.4149 35.1112C28.213 35.1792 29.0191 35.2352 29.8531 35.2672C34.0631 35.4191 38.9795 34.1355 41.7489 30.8123C44.7857 27.1692 45.2885 18.2515 44.8815 13.7046L44.8855 13.7006Z');
+const AVE_PUNTO = { x: 20.4673, y: 27.673, r: 6.2173 };
+const MARCA = new Path2D('M108.989 0H103.261C99.3087 0 95.5273 3.17859 94.8311 7.08656L94.5774 8.63234L93.9769 11.7086L100.517 9.07254L100.901 7.44741C101.001 6.88182 101.55 6.41859 102.122 6.41859H107.85C108.422 6.41859 108.808 6.87926 108.707 7.44741L107.242 15.0868C107.143 15.6344 106.574 16.1156 106.02 16.1156H101.198L101.193 16.1335L96.6325 21.6615C97.4012 21.9942 98.2734 22.1759 99.2207 22.1759H104.949C105.176 22.1759 105.401 22.1631 105.627 22.1426C109.32 21.8022 112.713 18.7695 113.368 15.0893L114.887 7.08656C115.589 3.17859 112.938 0 108.989 0Z');
+const MARCA_CAJA = { x: 93.97, y: 0, w: 21.03, h: 22.18 };
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezcla = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t))})` };
+const s = document.createElement('script');
+s.src = 'escenas/vector/' + q.get('e') + '.js';
+s.onload = async () => {
+  await window.ESCENA();
+  const im = g.getImageData(0, 0, W, H), d = im.data, r = rng(7);
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() - 1) * 1.5; d[i] += n; d[i + 1] += n; d[i + 2] += n }
+  g.putImageData(im, 0, 0);
+  document.title = 'listo';
+};
+document.body.appendChild(s);
+</script>
