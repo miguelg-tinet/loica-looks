@@ -2,7 +2,7 @@
 <canvas id="c"></canvas>
 <script src="../fondos.js"></script>
 <script>
-// Uso: rotulo.html?img=ruta.png&n=Archivo  →  copia la imagen y, si el fondo tiene `ubicacion` en
+// Uso: rotulo.html?img=ruta.png&n=Archivo[&w=ancho&h=alto&ay=0..1&logo=1]  →  copia la imagen y, si el fondo tiene `ubicacion` en
 // fondos.js, le imprime el lugar y sus coordenadas arriba a la izquierda, bajo el logo.
 // Mide todo en unidades de 3840 px de ancho, así sirve igual para 4K y para la videollamada.
 const q = new URLSearchParams(location.search), c = document.getElementById('c'), g = c.getContext('2d');
@@ -10,11 +10,22 @@ const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i);
 const PAPEL = [238, 233, 219], AZUL = 'rgb(43,112,181)', MAGENTA = 'rgb(245,64,158)';
 (async () => {
   const img = await ld(q.get('img'));
-  c.width = img.width; c.height = img.height; g.drawImage(img, 0, 0);
+  // Con &w=…&h=… cambia de proporción: cubre el lienzo anclando la imagen a la derecha, donde va el motivo.
+  const W2 = +q.get('w') || img.width, H2 = +q.get('h') || img.height, k = Math.max(W2 / img.width, H2 / img.height);
+  c.width = W2; c.height = H2; const ay = q.has('ay') ? +q.get('ay') : .5; // &ay=0 recorta abajo, &ay=1 recorta arriba
+  g.drawImage(img, W2 - img.width * k, (H2 - img.height * k) * ay, img.width * k, img.height * k);
   const f = (window.FONDOS || []).find(x => x.archivo === q.get('n')), u = f && f.ubicacion;
+  // Con &logo=1 pone el logo de Tinet (vector) donde lo deja la versión de videollamada,
+  // en blanco sobre fondos oscuros y en negro sobre fondos claros.
+  if (q.get('logo')) {
+    const s = Math.min(c.width / 3840, c.height / 2160), lx = 520 * s, ly = 236 * s, lw = 380 * s, lh = lw * 33 / 115;
+    const d = g.getImageData(lx, ly, lw, lh).data; let lum = 0;
+    for (let i = 0; i < d.length; i += 4) lum += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2];
+    g.drawImage(await ld(lum / (d.length / 4) > 128 ? 'logo-tinet-oscuro.svg' : 'logo-tinet-blanco.svg'), lx, ly, lw, lh);
+  }
   if (u) {
     await Promise.all(['700 10px Futura', '500 10px Futura'].map(x => document.fonts.load(x)));
-    const s = c.width / 3840, F1 = `600 ${36 * s}px Futura`, F2 = `500 ${27 * s}px Futura`;
+    const s = Math.min(c.width / 3840, c.height / 2160), F1 = `600 ${36 * s}px Futura`, F2 = `500 ${27 * s}px Futura`;
     const l1 = u.lugar.toUpperCase(), l2 = u.coordenadas ? 'Chile · ' + u.coordenadas : 'Chile';
     // Justo bajo el logo de la videollamada (logo.html), alineado con el borde izquierdo de la palabra.
     const x = Math.round(520 * s), y1 = Math.round(428 * s), y2 = Math.round(476 * s);
